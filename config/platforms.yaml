@@ -1,0 +1,37 @@
+platforms:
+  youtube:
+    name: "YouTube"
+    enabled: true
+    upload_url: "https://studio.youtube.com/channel/*/videos/upload"
+    login_check_url: "https://studio.youtube.com"
+    selectors:
+      file_input: "input[type='file']"
+      title_input: "#textbox[aria-label='Title']"
+      description_input: "#textbox[aria-label='Description']"
+      visibility_public: "tp-yt-paper-radio-button[name='PUBLIC']"
+      visibility_private: "tp-yt-paper-radio-button[name='PRIVATE']"
+      visibility_unlisted: "tp-yt-paper-radio-button[name='UNLISTED']"
+      publish_button: "#done-button"
+      upload_progress: ".upload-progress-bar"
+    wait_timeout: 30
+    
+  tiktok:
+    name: "TikTok"
+    enabled: true
+    upload_url: "https://www.tiktok.com/creator-center/upload"
+    login_check_url: "https://www.tiktok.com/creator-center"
+    selectors:
+      file_input: "input[type='file']"
+      caption_input: "div[data-text='true']"
+      privacy_public: "input[value='0']"
+      privacy_private: "input[value='1']"
+      privacy_friends: "input[value='2']"
+      post_button: "div[data-e2e='publish-button']"
+      upload_progress: ".upload-progress"
+    wait_timeout: 30
+
+settings:
+  default_visibility: "public"
+  auto_retry: true
+  retry_count: 3
+  retry_delay: 5
